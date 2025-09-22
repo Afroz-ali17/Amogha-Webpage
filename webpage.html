@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMOGHA 2K25</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            color: rgb(252, 255, 50);
+            background-color: #0d0f1b;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('rgmbg.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.5);
+            z-index: -1;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            background: rgb(0, 0, 0);
+            backdrop-filter: blur(10px);
+            position: absolute;
+            top: 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            text-decoration: none;
+            transition: transform 0.3s;
+        }
+
+        /* Here's the change: The color of the AMOGHA 2K25 logo is now yellow. */
+        .navbar .logo span {
+            color: #FFFF00;
+        }
+
+        .navbar .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar .logo img {
+            height: 40px;
+        }
+
+        .navbar .logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            align-items: center;
+            
+        }
+
+        .navbar a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            position: relative;
+            transition: color 0.3s, transform 0.2s;
+        }
+        
+        .navbar a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background-color: #ffff39;
+            bottom: -5px;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: bottom right;
+            transition: transform 0.3s ease-out;
+        }
+        
+        .navbar a:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+
+        .navbar a:hover {
+            color: #fbff00;
+            transform: translateY(-3px);
+        }
+        
+        .dnd-logo img {
+            height: 40px;
+            transition: transform 0.3s;
+            background-color: #FFFF00;
+            border-radius: 15px;
+        }
+
+        .dnd-logo img:hover {
+            transform: scale(1.1);
+        }
+
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 5rem;
+            gap: 5rem;
+        }
+
+        .content-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .event-info h1:hover, .content-right h2:hover {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .event-info p {
+            margin: 0;
+            font-size: 1.9rem;
+            color: #ffffff;
+        }
+
+        .event-info h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin: 0.5rem 0;
+            transition: text-decoration 0.3s ease;
+            color: #FFFF00;
+        }
+
+        .countdown-timer {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            min-width: 60px;
+            height: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+        
+        .timer-box:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .timer-box span {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        #days {
+            color: #ff1515;
+        }
+
+        #hours {
+            color: #ffea2d;
+        }
+
+        #minutes {
+            color: #22dcd3;
+        }
+
+        #seconds {
+            color: #33ec23;
+        }
+
+        .timer-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .buttons {
+            margin-top: 2rem;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .buttons button {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .register-button {
+            background-color: #eb4104;
+            color: white;
+        }
+
+        .view-schedule-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .buttons button:hover {
+            transform: translateY(-5px);
+        }
+
+        .content-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            background: rgba(0, 0, 0, 0.996);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-right h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 0 1rem 0;
+            transition: text-decoration 0.3s ease;
+        }
+
+        .location-date {
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .location-date p {
+            margin: 0.5rem 0;
+        }
+
+        .logos {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .logos img {
+            height: 100px;
+            width: 100px;
+            object-fit: contain;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: transform 0.3s, filter 0.3s;
+            align-content: center;
+        }
+        
+        .logos img:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .address{ 
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            color: #ffffff;
+        }
+        .department-info {
+            margin-top: 1rem;
+
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <img src="amoghalogo.jpg" alt="AMOGHA Logo">
+            <span>AMOGHA 2K25</span>
+         </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Schedule</a></li>
+                <li><a href="#">Resources</a></li>
+                <li><a href="#">Rules</a></li>
+                <li><a href="#">Contact</a></li>
+                <li class="dnd-logo"><a href="#"><img src="moon.png" alt="DND Logo"></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="content-left">
+            <div class="event-info">
+                <p>CSE (AI & ML) | CSE BS</p>
+                <h1>WEB-A-THON</h1>
+                <p>Showcasing innovation and technical excellence in web technologies</p>
+            </div>
+            <div class="countdown-timer">
+                <div class="timer-box">
+                    <span id="days">00</span>
+                    <p>DAYS</p>
+                </div>
+                <div class="timer-box">
+                    <span id="hours">00</span>
+                    <p>HOURS</p>
+                </div>
+                <div class="timer-box">
+                    <span id="minutes">00</span>
+                    <p>MINUTES</p>
+                </div>
+                <div class="timer-box">
+                    <span id="seconds">00</span>
+                    <p>SECONDS</p>
+                </div>
+            </div>
+            <div class="buttons">
+                <button class="register-button">REGISTER NOW</button>
+                <button class="view-schedule-button">VIEW SCHEDULE</button>
+            </div>
+        </div>
+        <div class="content-right">
+            <h2>NATIONAL LEVEL STUDENT TECHNICAL SYMPOSIUM</h2>
+            <div class="location-date">
+                <p>📍 RGM CET</p>
+                <p>🗓️ 19 | 20 September 2025</p>
+            </div>
+            <div class="logos">
+                <img src="rgmlogo.jpg" alt="Logo 1">
+                <img src="inclogo.jpg" alt="Logo 2">
+                <img src="ieee.jpg" alt="Logo 3">
+            </div>
+            <p class="address">Rajeev Gandhi Memorial College of Engineering & Technology (Autonomous), Nandyal, Andhra Pradesh</p>
+            <p class="department-info">Departments of CSE (AI & ML) and CSE & BS</p>
+        </div>
+    </main>
+
+    <script>
+        const targetDate = new Date("September 22, 2025 23:59:59").getTime();
+        const countdownInterval = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
